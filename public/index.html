@@ -1,84 +1,96 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SDM Pi Market</title>
+<title>SDM Pi Market - Pi Hackathon</title>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
-body{font-family:Arial;background:#f5f0ff;margin:0;padding:15px}
-h1{text-align:center;color:#6a1b9a}
-.card{background:white;border-radius:15px;padding:15px;margin-bottom:15px;box-shadow:0 2px 10px #ddd;text-align:center}
-.card img{width:100%;height:180px;object-fit:cover;border-radius:12px}
-button{background:#6a1b9a;color:white;border:none;padding:12px 20px;border-radius:10px;font-size:16px;width:100%;margin-top:10px}
-.price{font-size:20px;font-weight:bold;color:#2e7d32}
+body{font-family:Arial;background:#f3e8ff;margin:0;padding:12px}
+.top{background:#6a1b9a;color:white;text-align:center;padding:18px;border-radius:15px}
+.top img{width:70px;height:70px;border-radius:50%;background:white;padding:5px}
+.hack{background:#ffcc00;color:black;display:inline-block;padding:5px 12px;border-radius:20px;font-weight:bold;font-size:13px;margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.card{background:white;border-radius:15px;padding:10px;text-align:center;box-shadow:0 2px 8px #ccc}
+.card img{width:100%;height:130px;object-fit:cover;border-radius:10px}
+button{background:#6a1b9a;color:white;border:none;padding:10px;border-radius:10px;width:100%;font-weight:bold}
+.price{color:#2e7d32;font-weight:bold;font-size:17px;margin:5px 0}
+.loginBtn{background:#ffcc00;color:black;padding:14px;font-size:16px}
 </style>
 </head>
 <body>
 
-<h1>🛒 SDM Pi Market</h1>
-<p style="text-align:center">Pay with Test Pi - Hackathon Demo</p>
-
-<button onclick="login()">1. Login with Pi</button>
-<p id="user">Not logged in</p>
-
-<!-- RICE -->
-<div class="card">
-<img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600">
-<h2>Premium Rice - 5kg Bag</h2>
-<p>Fresh, clean, long grain rice for family</p>
-<div class="price">0.5 Test Pi</div>
-<button onclick="pay(0.5,'Rice 5kg')">Buy Rice with Pi</button>
+<div class="top">
+<img src="https://cryptologos.cc/logos/pi-network-pi-logo.png">
+<h1 style="margin:5px 0">SDM Pi Market</h1>
+<p style="margin:0">Buy Food With Pi - Fast & Easy</p>
+<div class="hack">🏆 PI HACKATHON 2026 • TESTNET</div>
 </div>
 
-<!-- SUGAR -->
+<button class="loginBtn" onclick="login()">Login with Pi</button>
+<p id="user" style="text-align:center">Not logged in</p>
+
+<div class="grid">
+
 <div class="card">
-<img src="https://images.unsplash.com/photo-1581441363689-1f3c3c414635?w=600">
-<h2>Golden Sugar - 2kg</h2>
-<p>Sweet, pure sugar for tea and cooking</p>
-<div class="price">0.3 Test Pi</div>
-<button onclick="pay(0.3,'Sugar 2kg')">Buy Sugar with Pi</button>
+<img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=500">
+<h3>Rice 5kg</h3><div class="price">0.5 Test Pi</div>
+<button onclick="pay(0.5,'Rice 5kg')">Buy with Pi</button>
 </div>
 
-<!-- OIL -->
 <div class="card">
-<img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600">
-<h2>Vegetable Oil - 3 Litres</h2>
-<p>Healthy cooking oil, fresh and pure</p>
-<div class="price">0.8 Test Pi</div>
-<button onclick="pay(0.8,'Oil 3 Litres')">Buy Oil with Pi</button>
+<img src="https://images.unsplash.com/photo-1622480916113-9000ac49b79d?w=500">
+<h3>Sugar 2kg</h3><div class="price">0.3 Test Pi</div>
+<button onclick="pay(0.3,'Sugar 2kg')">Buy with Pi</button>
 </div>
 
+<div class="card">
+<img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500">
+<h3>Cooking Oil 3L</h3><div class="price">0.8 Test Pi</div>
+<button onclick="pay(0.8,'Oil 3L')">Buy with Pi</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1585996483592-8a5d2e5a6b0b?w=500">
+<h3>Beans 5kg</h3><div class="price">0.6 Test Pi</div>
+<button onclick="pay(0.6,'Beans 5kg')">Buy with Pi</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=500">
+<h3>Garri 4kg</h3><div class="price">0.4 Test Pi</div>
+<button onclick="pay(0.4,'Garri 4kg')">Buy with Pi</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=500">
+<h3>Honey 1L</h3><div class="price">0.9 Test Pi</div>
+<button onclick="pay(0.9,'Honey 1L')">Buy with Pi</button>
+</div>
+
+</div>
 <p id="status" style="text-align:center;font-weight:bold"></p>
 
 <script>
-Pi.init({ version: "2.0", sandbox: true }); // TESTNET ONLY
-
-let user = null;
+Pi.init({ version: "2.0", sandbox: true });
+let user=null;
 async function login(){
   try{
-    const auth = await Pi.authenticate(['username','payments'], onIncomplete);
-    user = auth.user;
-    document.getElementById('user').innerText = "Hello @" + user.username;
-  }catch(e){ alert("Login failed: "+e.message); }
+    const auth = await Pi.authenticate(['username','payments'], ()=>{});
+    user=auth.user;
+    document.getElementById('user').innerText="Hello @"+user.username+" ✅";
+  }catch(e){ alert(e.message); }
 }
-
-async function pay(amount, memo){
-  if(!user){ alert("Please Login First!"); return; }
-  document.getElementById('status').innerText = "Creating payment...";
+async function pay(amount,memo){
+  if(!user){ alert("Login First!"); return; }
+  document.getElementById('status').innerText="Creating payment for "+memo+"...";
   try{
-    const payment = await Pi.createPayment({
-      amount: amount,
-      memo: "SDM Pi Market - " + memo,
-      metadata: { product: memo }
-    }, {
-      onReadyForServerApproval: (id) => { fetch('/approve', {method:'POST', body: JSON.stringify({id})}); },
-      onReadyForServerCompletion: (id, txid) => { fetch('/complete', {method:'POST', body: JSON.stringify({id, txid})}); document.getElementById('status').innerText = "✅ Payment Done! Order: " + memo; },
-      onCancel: () => { document.getElementById('status').innerText = "❌ Cancelled"; },
-      onError: (e) => { alert("Error: "+e.message); }
+    await Pi.createPayment({amount:amount,memo:"SDM Pi Market - "+memo,metadata:{product:memo}},{
+      onReadyForServerApproval:(id)=>{},
+      onReadyForServerCompletion:(id,txid)=>{ document.getElementById('status').innerText="✅ Paid! "+memo; },
+      onCancel:()=>{ document.getElementById('status').innerText="❌ Cancelled"; },
+      onError:(e)=>{ alert(e.message); }
     });
   }catch(e){ alert(e.message); }
 }
-
-function onIncomplete(payment){ console.log("Incomplete", payment); }
 </script>
 </body>
 </html>
