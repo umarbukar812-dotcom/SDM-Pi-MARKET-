@@ -1,7 +1,0 @@
-{
-  "name": "sdm-pi-market",
-  "version": "1.0.0",
-  "dependencies": {
-    "@pi-network/pi-backend": "^0.1.0"
-  }
-}
