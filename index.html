@@ -1,126 +1,142 @@
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SDM Pi Market - Pi Hackathon</title>
-<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDM Pi Market - Shop with Pi</title>
 <style>
-body{font-family:Arial;background:#f3e8ff;margin:0;padding:12px}
-.top{background:#6a1b9a;color:white;text-align:center;padding:18px;border-radius:15px}
-.top img{width:70px;height:70px;border-radius:50%;background:white;padding:5px}
-.hack{background:#ffcc00;color:black;display:inline-block;padding:5px 12px;border-radius:20px;font-weight:bold;font-size:13px;margin-top:8px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
-.card{background:white;border-radius:15px;padding:10px;text-align:center;box-shadow:0 2px 8px #ccc}
-.card img{width:100%;height:130px;object-fit:cover;border-radius:10px}
-button{background:#6a1b9a;color:white;border:none;padding:10px;border-radius:10px;width:100%;font-weight:bold}
-.price{color:#2e7d32;font-weight:bold;font-size:17px;margin:5px 0}
-.loginBtn{background:#ffcc00;color:black;padding:14px;font-size:16px}
+body{font-family:Arial,sans-serif;margin:0;background:#fff8f0;padding:0}
+header{background:#6a1b9a;color:#fff;padding:15px;text-align:center}
+header img{width:90px;border-radius:10px}
+.logo{font-size:24px;font-weight:bold}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.product{background:#fff;border:1px solid #ddd;border-radius:12px;padding:10px;text-align:center;box-shadow:0 2px 5px rgba(0,0,0,0.1)}
+.product img{width:100%;height:130px;object-fit:cover;border-radius:8px}
+.product h3{margin:8px 0 4px;font-size:16px}
+.product p{font-size:13px;color:#555;margin:4px 0}
+button{background:#6a1b9a;color:#fff;border:none;padding:10px 14px;border-radius:8px;width:100%;font-weight:bold;cursor:pointer;margin-top:6px}
+button:hover{background:#4a148c}
+.form{padding:12px;background:#fff;margin:12px;border-radius:12px;border:1px solid #ddd}
+input,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+footer{text-align:center;padding:15px;color:#888;font-size:12px}
+.hackathon{background:#ffd600;color:#000;padding:6px;font-weight:bold;text-align:center}
 </style>
 </head>
 <body>
 
-<div class="top">
-<img src="https://cryptologos.cc/logos/pi-network-pi-logo.png">
-<h1 style="margin:5px 0">SDM Pi Market</h1>
-<p style="margin:0">Buy Food With Pi - Fast & Easy</p>
-<div class="hack">🏆 PI HACKATHON 2026 • TESTNET</div>
+<div class="hackathon">🏆 PI HACKATHON 2026 - OFFICIAL ENTRY 🏆</div>
+
+<header>
+<img src="https://minepi.com/logo.png" alt="Pi Hackathon Logo">
+<div class="logo">SDM Pi Market</div>
+<p>Shop with Pi - Fast Delivery in Abuja</p>
+<button onclick="loginWithPi()" style="background:#ffd600;color:#000;">Login with Pi</button>
+<p id="welcome"></p>
+</header>
+
+<div class="products">
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=400">
+<h3>Maggie Cubes</h3>
+<p>Original Maggie seasoning - 10 cubes. Makes soup sweet!</p>
+<p><b>0.5 Pi</b></p>
+<button onclick="buyProduct('Maggie Cubes',0.5)">Buy with Pi</button>
 </div>
 
-<button class="loginBtn" onclick="login()">Login with Pi</button>
-<p id="user" style="text-align:center">Not logged in</p>
-
-<div class="grid">
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=500">
-<h3>Rice 5kg</h3><div class="price">0.5 Test Pi</div>
-<button onclick="pay(0.5,'Rice 5kg')">Buy with Pi</button>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400">
+<h3>Spaghetti</h3>
+<p>Long tasty Spaghetti - 500g. Best for Jollof Spaghetti!</p>
+<p><b>1 Pi</b></p>
+<button onclick="buyProduct('Spaghetti',1)">Buy with Pi</button>
 </div>
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1622480916113-9000ac49b79d?w=500">
-<h3>Sugar 2kg</h3><div class="price">0.3 Test Pi</div>
-<button onclick="pay(0.3,'Sugar 2kg')">Buy with Pi</button>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?w=400">
+<h3>Garri</h3>
+<p>Clean White / Yellow Garri - 1 Paint. No sand!</p>
+<p><b>1.5 Pi</b></p>
+<button onclick="buyProduct('Garri',1.5)">Buy with Pi</button>
 </div>
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500">
-<h3>Palm Oil 3L</h3><div class="price">0.8 Test Pi</div>
-<button onclick="pay(0.8,'Palm Oil 3L')">Buy with Pi</button>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=400">
+<h3>Original Honey</h3>
+<p>Pure Original Honey - 1 Bottle. No sugar added!</p>
+<p><b>2 Pi</b></p>
+<button onclick="buyProduct('Original Honey',2)">Buy with Pi</button>
 </div>
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1585996483592-8a5d2e5a6b0b?w=500">
-<h3>Beans 5kg</h3><div class="price">0.6 Test Pi</div>
-<button onclick="pay(0.6,'Beans 5kg')">Buy with Pi</button>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400">
+<h3>Rice - 5kg</h3>
+<p>Clean Foreign Rice - 5kg Bag. No stone!</p>
+<p><b>3 Pi</b></p>
+<button onclick="buyProduct('Rice 5kg',3)">Buy with Pi</button>
 </div>
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=500">
-<h3>Garri 4kg</h3><div class="price">0.4 Test Pi</div>
-<button onclick="pay(0.4,'Garri 4kg')">Buy with Pi</button>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400">
+<h3>Groundnut Oil</h3>
+<p>Pure Groundnut Oil - 1 Litre. Good for cooking!</p>
+<p><b>2 Pi</b></p>
+<button onclick="buyProduct('Groundnut Oil',2)">Buy with Pi</button>
 </div>
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=500">
-<h3>Honey 1L</h3><div class="price">0.9 Test Pi</div>
-<button onclick="pay(0.9,'Honey 1L')">Buy with Pi</button>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400">
+<h3>Milk</h3>
+<p>Full Cream Milk - 1 Tin. For tea and pap!</p>
+<p><b>0.8 Pi</b></p>
+<button onclick="buyProduct('Milk',0.8)">Buy with Pi</button>
 </div>
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1567337710282-00832b415979?w=500">
-<h3>Maggi Cubes</h3><div class="price">0.2 Test Pi</div>
-<button onclick="pay(0.2,'Maggi Cubes')">Buy with Pi</button>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1587486913049-53fc88980cfc?w=400">
+<h3>Sugar</h3>
+<p>Fine Sugar - 1kg. Sweet for tea!</p>
+<p><b>0.7 Pi</b></p>
+<button onclick="buyProduct('Sugar',0.7)">Buy with Pi</button>
 </div>
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=500">
-<h3>Tomatoes Basket</h3><div class="price">0.4 Test Pi</div>
-<button onclick="pay(0.4,'Tomatoes Basket')">Buy with Pi</button>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400">
+<h3>Tomato Paste</h3>
+<p>Fresh Tomato Paste - 1 Sachet. For stew!</p>
+<p><b>0.5 Pi</b></p>
+<button onclick="buyProduct('Tomato Paste',0.5)">Buy with Pi</button>
 </div>
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1587486913049-53fc88980cfc?w=500">
-<h3>Salt 1kg</h3><div class="price">0.1 Test Pi</div>
-<button onclick="pay(0.1,'Salt 1kg')">Buy with Pi</button>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1599490659213-e2b9527bd087?w=400">
+<h3>Salt</h3>
+<p>Fine Iodized Salt - 1 Pack.</p>
+<p><b>0.3 Pi</b></p>
+<button onclick="buyProduct('Salt',0.3)">Buy with Pi</button>
 </div>
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=500">
-<h3>Spaghetti 500g</h3><div class="price">0.3 Test Pi</div>
-<button onclick="pay(0.3,'Spaghetti 500g')">Buy with Pi</button>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=500">
-<h3>Nylon Pack</h3><div class="price">0.1 Test Pi</div>
-<button onclick="pay(0.1,'Nylon Pack')">Buy with Pi</button>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400">
+<h3>Beans</h3>
+<p>Clean Honey Beans - 1 Paint. No weevil!</p>
+<p><b>1.5 Pi</b></p>
+<button onclick="buyProduct('Beans',1.5)">Buy with Pi</button>
 </div>
 
 </div>
-<p id="status" style="text-align:center;font-weight:bold"></p>
 
+<div class="form">
+<h3>Your Delivery Details</h3>
+<input type="text" id="custName" placeholder="Your Full Name">
+<input type="tel" id="custPhone" placeholder="Your Phone Number e.g 0803...">
+<textarea id="custAddress" placeholder="Your Delivery Address e.g No 5, Area 1, Garki Abuja"></textarea>
+<p id="selectedProduct" style="font-weight:bold;color:#6a1b9a;">Select a product to buy 👆</p>
+<button onclick="checkoutWithPi()">Pay with Pi Now</button>
+</div>
+
+<footer>SDM Pi Market • Abuja • Pay with Pi • Pi Hackathon 2026</footer>
+
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <script>
 Pi.init({ version: "2.0", sandbox: true });
-let user=null;
-async function login(){
-  try{
-    const auth = await Pi.authenticate(['username','payments'], ()=>{});
-    user=auth.user;
-    document.getElementById('user').innerText="Hello @"+user.username+" ✅";
-  }catch(e){ alert(e.message); }
-}
-async function pay(amount,memo){
-  if(!user){ alert("Login First!"); return; }
-  document.getElementById('status').innerText="Creating payment for "+memo+"...";
-  try{
-    await Pi.createPayment({amount:amount,memo:"SDM Pi Market - "+memo,metadata:{product:memo}},{
-      onReadyForServerApproval:(id)=>{},
-      onReadyForServerCompletion:(id,txid)=>{ document.getElementById('status').innerText="✅ Paid! "+memo; },
-      onCancel:()=>{ document.getElementById('status').innerText="❌ Cancelled"; },
-      onError:(e)=>{ alert(e.message); }
-    });
-  }catch(e){ alert(e.message); }
-}
-</script>
-</body>
-</html>
+let currentProduct = null;
